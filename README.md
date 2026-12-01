@@ -25,6 +25,9 @@ Each folder in this repository holds the mod's `mod.json` and `README.md`.
 
 ## Notes
 
+- Provided as is. These mods are not actively maintained and will not be updated for newer Bitwig versions.
+
+
 - Bitwig Studio 6.1.7 on Windows only. Other Bitwig versions need an update of the mod.
 - These mods are not affiliated with Bitwig GmbH.
 
