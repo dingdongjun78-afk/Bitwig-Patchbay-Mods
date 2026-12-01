@@ -1,0 +1,180 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "cursor-follow-playhead",
+    "name": "Editor: Cursor Follows Playhead",
+    "version": "0.3.8",
+    "author": "dingdongjun",
+    "description": "Keeps the note editor's laser at the play start position (the blue arrow): when the arrow moves, the laser moves there too. Requires Note Editor: Laser Beam & Note. Note editor in track mode only. The editor cursor and focus are left alone."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "windows",
+    "architecture": "x64"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.example.cursorfollow.CursorFollowHooks"
+  },
+  "targets": {
+    "com.bitwig.flt.widget.core.timeline.lP.iB_": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/timeline/lP",
+      "name": "iB_",
+      "descriptor": "()V"
+    },
+    "bjW.Gef": {
+      "kind": "method",
+      "owner": "bjW",
+      "name": "Gef",
+      "descriptor": "(D)V"
+    },
+    "com.bitwig.flt.widget.core.timeline.lP.beI": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/timeline/lP",
+      "name": "beI",
+      "descriptor": "(Lcom/bitwig/graphics/ijY;DDLcom/bitwig/base/geom/Yk;)V"
+    },
+    "bjw.unz": {
+      "kind": "method",
+      "owner": "bjw",
+      "name": "unz",
+      "descriptor": "()Z"
+    },
+    "rBG.iqe": {
+      "kind": "method",
+      "owner": "rBG",
+      "name": "iqe",
+      "descriptor": "()Z"
+    },
+    "bjW.beI": {
+      "kind": "method",
+      "owner": "bjW",
+      "name": "beI",
+      "descriptor": "(IZ)V"
+    },
+    "aOp.beI": {
+      "kind": "method",
+      "owner": "aOp",
+      "name": "beI",
+      "descriptor": "(Lbqc;DDIDZ)V"
+    },
+    "bjW.Anf": {
+      "kind": "field",
+      "owner": "bjW",
+      "name": "Anf",
+      "descriptor": "Ljava/util/Map;"
+    },
+    "bjW.PJ3": {
+      "kind": "field",
+      "owner": "bjW",
+      "name": "PJ3",
+      "descriptor": "D"
+    },
+    "bjW.wGt": {
+      "kind": "field",
+      "owner": "bjW",
+      "name": "wGt",
+      "descriptor": "Lbke;"
+    },
+    "bjW.ymo": {
+      "kind": "field",
+      "owner": "bjW",
+      "name": "ymo",
+      "descriptor": "LlIU;"
+    },
+    "com.bitwig.flt.widget.core.timeline.lP.Anf": {
+      "kind": "field",
+      "owner": "com/bitwig/flt/widget/core/timeline/lP",
+      "name": "Anf",
+      "descriptor": "LbjW;"
+    }
+  },
+  "hooks": [
+    {
+      "id": "note-editor-opened",
+      "target": "com.bitwig.flt.widget.core.timeline.lP.iB_",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "noteEditorOpened",
+        "descriptor": "(Lcom/bitwig/flt/widget/core/timeline/lP;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "laser-stays-at-arrow",
+      "target": "bjW.Gef",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "laserStaysAtArrow",
+        "descriptor": "(LbjW;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "lane-paint-starts",
+      "target": "com.bitwig.flt.widget.core.timeline.lP.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "lanePaintStarts",
+        "descriptor": "(Lcom/bitwig/flt/widget/core/timeline/lP;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "lane-paint-ends",
+      "target": "com.bitwig.flt.widget.core.timeline.lP.beI",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "lanePaintEnds",
+        "descriptor": "(Lcom/bitwig/flt/widget/core/timeline/lP;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "editor-active-while-painting",
+      "target": "bjw.unz",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEINTERFACE",
+        "target": "rBG.iqe",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "editorActiveWhilePainting",
+        "descriptor": "(LrBG;)Z",
+        "args": []
+      }
+    },
+    {
+      "id": "view-shows-laser",
+      "target": "bjW.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "aOp.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "viewShowsLaser",
+        "descriptor": "(LaOp;Lbqc;DDIDZ)V",
+        "args": []
+      }
+    }
+  ],
+  "opens": [
+    "bjW.Anf",
+    "bjW.PJ3",
+    "bjW.wGt",
+    "bjW.ymo",
+    "com.bitwig.flt.widget.core.timeline.lP.Anf"
+  ]
+}

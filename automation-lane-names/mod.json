@@ -1,0 +1,191 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "automation-lane-names",
+    "name": "Automation: Remote Control Names",
+    "version": "0.2.0",
+    "author": "dingdongjun",
+    "description": "Automation lanes show the name you gave a remote control (macro knob) mapped to their parameter, for example \"Dynamic (CC11)\" instead of \"CC11\". Display only; the project is not changed."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "windows",
+    "architecture": "x64"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.example.lanenames.LaneNameHooks"
+  },
+  "targets": {
+    "com.bitwig.flt.document.core.master.device.PQC.b_": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/document/core/master/device/PQC",
+      "name": "b_",
+      "descriptor": "(Lcom/bitwig/ramona/core/ytz;)V"
+    },
+    "com.bitwig.flt.document.core.master.device.PQC.beI": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/document/core/master/device/PQC",
+      "name": "beI",
+      "descriptor": "(Lcom/bitwig/ramona/serial/VcC;)V"
+    },
+    "com.bitwig.flt.document.core.master.device.PQC.Gef": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/document/core/master/device/PQC",
+      "name": "Gef",
+      "descriptor": "(Lcom/bitwig/flt/document/core/master/SZB;I)V"
+    },
+    "com.bitwig.flt.document.core.master.PES.beI": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/document/core/master/PES",
+      "name": "beI",
+      "descriptor": "(Z)LJW;"
+    },
+    "Ae2.unz": {
+      "kind": "method",
+      "owner": "Ae2",
+      "name": "unz",
+      "descriptor": "(Z)LJW;"
+    },
+    "bBO.BBg": {
+      "kind": "method",
+      "owner": "bBO",
+      "name": "BBg",
+      "descriptor": "(LmIM;)LdwF;"
+    },
+    "bwi.beI": {
+      "kind": "method",
+      "owner": "bwi",
+      "name": "beI",
+      "descriptor": "(LKTS;)LdwF;"
+    },
+    "dwy.sCA": {
+      "kind": "method",
+      "owner": "dwy",
+      "name": "sCA",
+      "descriptor": "(Lcom/bitwig/ramona/core/EO;LuB1;)V"
+    }
+  },
+  "hooks": [
+    {
+      "id": "slot-attached",
+      "target": "com.bitwig.flt.document.core.master.device.PQC.b_",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "slotAttached",
+        "descriptor": "(Lcom/bitwig/flt/document/core/master/device/PQC;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "slot-loaded",
+      "target": "com.bitwig.flt.document.core.master.device.PQC.beI",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "slotLoaded",
+        "descriptor": "(Lcom/bitwig/flt/document/core/master/device/PQC;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "slot-mapped",
+      "target": "com.bitwig.flt.document.core.master.device.PQC.Gef",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "slotMapped",
+        "descriptor": "(Lcom/bitwig/flt/document/core/master/device/PQC;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "lane-name-1",
+      "target": "com.bitwig.flt.document.core.master.PES.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "Ae2.unz",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "laneName1",
+        "descriptor": "(LAe2;Z)LJW;",
+        "args": []
+      }
+    },
+    {
+      "id": "lane-name-2",
+      "target": "com.bitwig.flt.document.core.master.PES.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "Ae2.unz",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "laneName2",
+        "descriptor": "(LAe2;Z)LJW;",
+        "args": []
+      }
+    },
+    {
+      "id": "lane-header-1-starts",
+      "target": "bBO.BBg",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "laneHeader1Starts",
+        "descriptor": "(LmIM;)V",
+        "args": [
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "lane-header-2-starts",
+      "target": "bwi.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "laneHeader2Starts",
+        "descriptor": "(LKTS;)V",
+        "args": [
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "lane-header-1",
+      "target": "bBO.BBg",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dwy.sCA",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "laneHeader1",
+        "descriptor": "(Ldwy;Lcom/bitwig/ramona/core/EO;LuB1;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "lane-header-2",
+      "target": "bwi.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dwy.sCA",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "laneHeader2",
+        "descriptor": "(Ldwy;Lcom/bitwig/ramona/core/EO;LuB1;)V",
+        "args": []
+      }
+    }
+  ]
+}

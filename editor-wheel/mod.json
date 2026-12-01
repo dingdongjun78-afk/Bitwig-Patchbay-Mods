@@ -1,0 +1,105 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "editor-wheel",
+    "name": "Editor: Wheel & Alt Velocity",
+    "version": "0.1.0",
+    "author": "dingdongjun",
+    "description": "Shift + mouse wheel scrolls sideways, Alt + mouse wheel zooms vertically, and Alt + drag on a note changes its velocity."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "windows",
+    "architecture": "x64"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.example.editorwheel.WheelHooks"
+  },
+  "targets": {
+    "com.bitwig.win32_windowing_system.Win32TopLevelWindowHandle.handleMouseWheelEvent": {
+      "kind": "method",
+      "owner": "com/bitwig/win32_windowing_system/Win32TopLevelWindowHandle",
+      "name": "handleMouseWheelEvent",
+      "descriptor": "(IZIIIIIZZ)V"
+    },
+    "com.bitwig.win32_windowing_system.Win32TopLevelWindowHandle.beI": {
+      "kind": "method",
+      "owner": "com/bitwig/win32_windowing_system/Win32TopLevelWindowHandle",
+      "name": "beI",
+      "descriptor": "(LeqD;)V"
+    },
+    "com.bitwig.flt.widget.core.timeline.OkQ.beI": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/timeline/OkQ",
+      "name": "beI",
+      "descriptor": "(Lcom/bitwig/base/geom/DoublePoint;Leqv;Lbjs;Lcom/bitwig/flt/widget/core/timeline/interaction/msJ;LVxa;Lcom/bitwig/graphics/ijY;Lcom/bitwig/base/geom/Yk;DD)Ldtt;"
+    },
+    "eqv.beI": {
+      "kind": "method",
+      "owner": "eqv",
+      "name": "beI",
+      "descriptor": "()Z"
+    },
+    "eqv.beI-2": {
+      "kind": "method",
+      "owner": "eqv",
+      "name": "beI",
+      "descriptor": "(Leqv;)Z"
+    },
+    "com.bitwig.win32_windowing_system.Win32TopLevelWindowHandle": {
+      "kind": "class",
+      "class": "com/bitwig/win32_windowing_system/Win32TopLevelWindowHandle"
+    }
+  },
+  "hooks": [
+    {
+      "id": "wheel-handed-on",
+      "target": "com.bitwig.win32_windowing_system.Win32TopLevelWindowHandle.handleMouseWheelEvent",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "com.bitwig.win32_windowing_system.Win32TopLevelWindowHandle.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "wheelHandedOn",
+        "descriptor": "(Lcom/bitwig/win32_windowing_system/Win32TopLevelWindowHandle;LeqD;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "alt-is-velocity-1",
+      "target": "com.bitwig.flt.widget.core.timeline.OkQ.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "eqv.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "velocityShift",
+        "descriptor": "(Leqv;)Z",
+        "args": []
+      }
+    },
+    {
+      "id": "alt-is-velocity-2",
+      "target": "com.bitwig.flt.widget.core.timeline.OkQ.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "eqv.beI-2",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "velocityKeys",
+        "descriptor": "(Leqv;Leqv;)Z",
+        "args": []
+      }
+    }
+  ],
+  "opens": [
+    "com.bitwig.win32_windowing_system.Win32TopLevelWindowHandle"
+  ]
+}

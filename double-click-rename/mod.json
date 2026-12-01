@@ -1,0 +1,50 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "double-click-rename",
+    "name": "Track: Double-Click Rename",
+    "version": "0.1.8",
+    "author": "dingdongjun",
+    "description": "Double-click a track header name or mixer channel name to rename it, the same as pressing Ctrl+R on it."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "windows",
+    "architecture": "x64"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.example.doubleclickrename.DoubleClickRenameHooks"
+  },
+  "targets": {
+    "duF.beI": {
+      "kind": "method",
+      "owner": "duF",
+      "name": "beI",
+      "descriptor": "(DDLeqv;Leqj;)Ldql;"
+    },
+    "duF.qGB": {
+      "kind": "method",
+      "owner": "duF",
+      "name": "qGB",
+      "descriptor": "()Z"
+    }
+  },
+  "hooks": [
+    {
+      "id": "double-click-renames",
+      "target": "duF.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "duF.qGB",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "doubleClickRenames",
+        "descriptor": "(LduF;)Z",
+        "args": []
+      }
+    }
+  ]
+}

@@ -1,2 +1,33 @@
-# Bitwig-Patchbay-Mods
-Workflow improvements for Bitwig Studio (Patchbay mods)
+﻿# Bitwig Patchbay Mods
+
+Workflow improvements for Bitwig Studio, as mods for [Patchbay](https://github.com/shaboogen-dev/Patchbay).
+
+Author: dingdongjun. Built and tested on **Windows 11, Bitwig Studio 6.1.7 (Windows x64), Patchbay BML 0.36.0-dev.17**.
+
+## Mods
+
+| Mod | What it does | Needs |
+|---|---|---|
+| **Note Editor: Laser Beam & Note** (`cursor-note-laser`) | Shows the step input laser with the notes you hold on your MIDI keyboard while using the normal pointer tool. Action "Insert Held Notes and Advance" (assign a key in Settings > Shortcuts). | Framework: Actions and Menus |
+| **Editor: Cursor Follows Playhead** (`cursor-follow-playhead`) | Keeps the note editor's laser at the play start position (the blue arrow). Track mode only. | Laser Beam & Note |
+| **Track: Double-Click Rename** (`double-click-rename`) | Double-click a track header name or mixer channel name to rename it (like Ctrl+R). | - |
+| **Automation: Remote Control Names** (`automation-lane-names`) | Automation lanes show the name you gave a remote control (macro knob), e.g. "Dynamic (CC11)" instead of "CC11". Display only. | - |
+| **Device: MEMO** (`device-memo`) | Adds a MEMO-XL device: a big notepad inside the device chain, saved with the project. Its window button opens a bigger memo. | - |
+| **Editor: Wheel & Alt Velocity** (`editor-wheel`) | Shift + wheel scrolls sideways, Alt + wheel zooms vertically, Alt while dragging a note changes its velocity. | - |
+
+## Install
+
+1. Download the mod's ZIP from [Releases](../../releases).
+2. In Patchbay, click **Add Mod...** and choose the ZIP.
+3. Tick the mod (and the mods it needs), then **Load**.
+
+Each folder in this repository holds the mod's `mod.json` and `README.md`.
+
+## Notes
+
+- Bitwig Studio 6.1.7 on Windows only. Other Bitwig versions need an update of the mod.
+- These mods are not affiliated with Bitwig GmbH.
+
+## License
+
+MIT

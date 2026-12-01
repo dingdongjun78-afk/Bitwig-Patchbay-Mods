@@ -1,0 +1,326 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "cursor-note-laser",
+    "name": "Note Editor: Laser Beam & Note",
+    "version": "0.1.2",
+    "author": "dingdongjun",
+    "description": "Shows step input's laser graphic at the cursor while you play a MIDI keyboard in the normal cursor tool, and adds the action \"Insert Held Notes and Advance\" (Ableton-style step input on any key you choose in Settings > Shortcuts)."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "windows",
+    "architecture": "x64"
+  },
+  "registrations": [
+    {
+      "id": "actions",
+      "consumer": "action-menu-composition-framework",
+      "descriptor": "actions.properties",
+      "jar": "helper.jar"
+    }
+  ],
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.example.cursorlaser.CursorLaserHooks"
+  },
+  "targets": {
+    "com.bitwig.flt.widget.core.timeline.lP.iB_": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/timeline/lP",
+      "name": "iB_",
+      "descriptor": "()V"
+    },
+    "bjW.beI": {
+      "kind": "method",
+      "owner": "bjW",
+      "name": "beI",
+      "descriptor": "(IZ)V"
+    },
+    "bjW.iz_": {
+      "kind": "method",
+      "owner": "bjW",
+      "name": "iz_",
+      "descriptor": "()V"
+    },
+    "bjW.scr": {
+      "kind": "method",
+      "owner": "bjW",
+      "name": "scr",
+      "descriptor": "()V"
+    },
+    "bjW.Bqk": {
+      "kind": "method",
+      "owner": "bjW",
+      "name": "Bqk",
+      "descriptor": "()V"
+    },
+    "bjW.Gef": {
+      "kind": "method",
+      "owner": "bjW",
+      "name": "Gef",
+      "descriptor": "(I)V"
+    },
+    "com.bitwig.flt.widget.core.timeline.lP.mx_": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/timeline/lP",
+      "name": "mx_",
+      "descriptor": "()Z"
+    },
+    "bjW.BBg": {
+      "kind": "method",
+      "owner": "bjW",
+      "name": "BBg",
+      "descriptor": "()Z"
+    },
+    "bjW.beI-2": {
+      "kind": "method",
+      "owner": "bjW",
+      "name": "beI",
+      "descriptor": "(Lbpn;)V"
+    },
+    "dDL.Bqk": {
+      "kind": "method",
+      "owner": "dDL",
+      "name": "Bqk",
+      "descriptor": "(Z)V"
+    },
+    "bjv.Gef": {
+      "kind": "method",
+      "owner": "bjv",
+      "name": "Gef",
+      "descriptor": "(Ljava/util/Collection;)V"
+    },
+    "bjY": {
+      "kind": "class",
+      "class": "bjY"
+    },
+    "bjW.Anf": {
+      "kind": "field",
+      "owner": "bjW",
+      "name": "Anf",
+      "descriptor": "Ljava/util/Map;"
+    },
+    "bjW.Bqk-2": {
+      "kind": "field",
+      "owner": "bjW",
+      "name": "Bqk",
+      "descriptor": "Z"
+    },
+    "bjW.byf": {
+      "kind": "field",
+      "owner": "bjW",
+      "name": "byf",
+      "descriptor": "Ljava/util/Map;"
+    },
+    "bjW.unz": {
+      "kind": "field",
+      "owner": "bjW",
+      "name": "unz",
+      "descriptor": "Ljava/util/List;"
+    },
+    "bjW.wGt": {
+      "kind": "field",
+      "owner": "bjW",
+      "name": "wGt",
+      "descriptor": "Lbke;"
+    },
+    "bjW.ymo": {
+      "kind": "field",
+      "owner": "bjW",
+      "name": "ymo",
+      "descriptor": "LlIU;"
+    },
+    "com.bitwig.flt.widget.core.timeline.lP.Anf": {
+      "kind": "field",
+      "owner": "com/bitwig/flt/widget/core/timeline/lP",
+      "name": "Anf",
+      "descriptor": "LbjW;"
+    },
+    "bjW.Gef-2": {
+      "kind": "method",
+      "owner": "bjW",
+      "name": "Gef",
+      "descriptor": "(Z)V"
+    },
+    "bjW.Heb": {
+      "kind": "method",
+      "owner": "bjW",
+      "name": "Heb",
+      "descriptor": "()Lbjv;"
+    },
+    "bjW.PJ3": {
+      "kind": "method",
+      "owner": "bjW",
+      "name": "PJ3",
+      "descriptor": "()V"
+    },
+    "bjW.beI-3": {
+      "kind": "method",
+      "owner": "bjW",
+      "name": "beI",
+      "descriptor": "(DD)V"
+    },
+    "bjW.beI-4": {
+      "kind": "method",
+      "owner": "bjW",
+      "name": "beI",
+      "descriptor": "(LbjY;D)LbjZ;"
+    },
+    "bjW.beI-5": {
+      "kind": "method",
+      "owner": "bjW",
+      "name": "beI",
+      "descriptor": "(LbjZ;)V"
+    },
+    "bjW.unz-2": {
+      "kind": "method",
+      "owner": "bjW",
+      "name": "unz",
+      "descriptor": "()V"
+    }
+  },
+  "hooks": [
+    {
+      "id": "activate-in-lp",
+      "target": "com.bitwig.flt.widget.core.timeline.lP.iB_",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "activateInLp",
+        "descriptor": "(Lcom/bitwig/flt/widget/core/timeline/lP;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "guard-key-events",
+      "target": "bjW.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "guardKeyEvents",
+        "descriptor": "(LbjW;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "fix-after-dispose",
+      "target": "bjW.iz_",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "fixAfterDispose",
+        "descriptor": "(LbjW;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "never-switch-off",
+      "target": "bjW.scr",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "bjW.Bqk",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "neverSwitchOff",
+        "descriptor": "(LbjW;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "release-no-insert",
+      "target": "bjW.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "bjW.Gef",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "onRelease",
+        "descriptor": "(LbjW;I)V",
+        "args": []
+      }
+    },
+    {
+      "id": "keep-mouse-editing",
+      "target": "com.bitwig.flt.widget.core.timeline.lP.mx_",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "bjW.BBg",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "keepMouseEditing",
+        "descriptor": "(LbjW;)Z",
+        "args": []
+      }
+    },
+    {
+      "id": "note-attaching",
+      "target": "bjW.beI-2",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "noteAttaching",
+        "descriptor": "(LbjW;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "keep-clip-selection",
+      "target": "bjW.beI-2",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEINTERFACE",
+        "target": "dDL.Bqk",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "keepClipSelection",
+        "descriptor": "(LdDL;Z)V",
+        "args": []
+      }
+    },
+    {
+      "id": "keep-arranger-position",
+      "target": "bjW.beI-2",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "bjv.Gef",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "keepArrangerPosition",
+        "descriptor": "(Lbjv;Ljava/util/Collection;)V",
+        "args": []
+      }
+    }
+  ],
+  "opens": [
+    "bjW.Anf",
+    "bjW.Bqk-2",
+    "bjW.Gef",
+    "bjW.Gef-2",
+    "bjW.Heb",
+    "bjW.PJ3",
+    "bjW.beI-3",
+    "bjW.beI-4",
+    "bjW.beI-5",
+    "bjW.byf",
+    "bjW.unz",
+    "bjW.unz-2",
+    "bjW.wGt",
+    "bjW.ymo",
+    "bjY",
+    "com.bitwig.flt.widget.core.timeline.lP.Anf"
+  ]
+}

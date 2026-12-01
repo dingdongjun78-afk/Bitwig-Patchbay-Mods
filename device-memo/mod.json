@@ -1,0 +1,77 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "device-memo",
+    "name": "Device: MEMO",
+    "version": "0.2.1",
+    "author": "dingdongjun",
+    "description": "Adds a MEMO-XL device to the browser: a notepad in the device chain, with a big memo window. The notes are saved with the project."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "windows",
+    "architecture": "x64"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.example.devicememo.MemoHooks"
+  },
+  "targets": {
+    "dYb.qGB": {
+      "kind": "method",
+      "owner": "dYb",
+      "name": "qGB",
+      "descriptor": "()LdwF;"
+    },
+    "epr.beI": {
+      "kind": "method",
+      "owner": "epr",
+      "name": "beI",
+      "descriptor": "(Ljava/lang/Object;LdLt;)LdwF;"
+    },
+    "aRg.Gef": {
+      "kind": "method",
+      "owner": "aRg",
+      "name": "Gef",
+      "descriptor": "(Lt1D;)V"
+    },
+    "com.bitwig.flt.widget.core.device.WIc.beI": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/device/WIc",
+      "name": "beI",
+      "descriptor": "(LdwF;Lsgf;)Lcom/bitwig/flt/widget/core/device/WIc;"
+    }
+  },
+  "hooks": [
+    {
+      "id": "memo-panel",
+      "target": "dYb.qGB",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "epr.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "memoPanel",
+        "descriptor": "(Ljava/lang/Object;LdLt;)LdwF;",
+        "args": []
+      }
+    },
+    {
+      "id": "memo-window",
+      "target": "aRg.Gef",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "com.bitwig.flt.widget.core.device.WIc.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "memoWindow",
+        "descriptor": "(LdwF;Lsgf;)Lcom/bitwig/flt/widget/core/device/WIc;",
+        "args": []
+      }
+    }
+  ]
+}
