@@ -13,7 +13,7 @@ Author: dingdongjun. Built and tested on **Windows 11, Bitwig Studio 6.1.7 (Wind
 | **Track: Double-Click Rename** (`double-click-rename`) | Double-click a track header name or mixer channel name to rename it (like Ctrl+R). | - |
 | **Automation: Remote Control Names** (`automation-lane-names`) | Fixes automation lanes that don't show your macro knob names (Kontakt, Omnisphere and others): the lane shows the name you gave the remote control (macro knob), e.g. "Dynamic (CC11)" instead of "CC11". Display only. | - |
 | **Device: MEMO** (`device-memo`) | Adds a MEMO-XL device: a big notepad inside the device chain, saved with the project. Its window button opens a bigger memo. | - |
-| **Editor: Wheel & Alt Velocity** (`editor-wheel`) | Shift + wheel scrolls sideways, Alt + wheel zooms vertically, Alt while dragging a note changes its velocity. | - |
+| **Editor: Wheel & Alt Velocity** (`editor-wheel`) | Same as in Ableton Live: Shift + mouse wheel scrolls sideways, Alt + mouse wheel zooms vertically, and holding Alt while dragging a note changes its velocity. | - |
 
 ## Install
 
