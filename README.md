@@ -11,7 +11,7 @@ Author: dingdongjun. Built and tested on **Windows 11, Bitwig Studio 6.1.7 (Wind
 | **Note Editor: Laser Beam & Note** (`cursor-note-laser`) | Ableton-style cursor + step input: shows the notes you hold on the laser while using the pointer tool, with a laser line that is easier to see than the normal cursor. "Insert Held Notes and Advance": assign a key in Settings > Shortcuts. | Framework: Actions and Menus |
 | **Editor: Cursor Follows Playhead** (`cursor-follow-playhead`) | Keeps the note editor's laser at the play start position (the blue arrow). Note editor showing the track's arranger timeline (Track mode) only, not a single clip (Clip mode). | Laser Beam & Note |
 | **Track: Double-Click Rename** (`double-click-rename`) | Double-click a track header name or mixer channel name to rename it (like Ctrl+R). | - |
-| **Automation: Remote Control Names** (`automation-lane-names`) | Automation lanes show the name you gave a remote control (macro knob), e.g. "Dynamic (CC11)" instead of "CC11". Display only. | - |
+| **Automation: Remote Control Names** (`automation-lane-names`) | Fixes automation lanes that don't show your macro knob names (Kontakt, Omnisphere and others): the lane shows the name you gave the remote control (macro knob), e.g. "Dynamic (CC11)" instead of "CC11". Display only. | - |
 | **Device: MEMO** (`device-memo`) | Adds a MEMO-XL device: a big notepad inside the device chain, saved with the project. Its window button opens a bigger memo. | - |
 | **Editor: Wheel & Alt Velocity** (`editor-wheel`) | Shift + wheel scrolls sideways, Alt + wheel zooms vertically, Alt while dragging a note changes its velocity. | - |
 
