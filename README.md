@@ -14,6 +14,7 @@ Author: dingdongjun. Built and tested on **Windows 11, Bitwig Studio 6.1.7 (Wind
 | **Automation: Remote Control Names** (`automation-lane-names`) | Fixes automation lanes that don't show your macro knob names (Kontakt, Omnisphere and others): the lane shows the name you gave the remote control (macro knob), e.g. "Dynamic (CC11)" instead of "CC11". Display only. | - |
 | **Device: MEMO** (`device-memo`) | Adds a MEMO-XL device: a big notepad inside the device chain, saved with the project. Its window button opens a bigger memo.Type anything you want, such as instrument keyswitches, settings,Idea or song lyrics. | - |
 | **Editor: Wheel & Alt Velocity** (`editor-wheel`) | Same as in Ableton Live: Shift + mouse wheel scrolls sideways, Alt + mouse wheel zooms vertically, and holding Alt while dragging a note changes its velocity. | - |
+| Editor: Zoom to Clip 0.5.0 | Click an arranger clip (MIDI or audio), on its header or anywhere in its body: the editor zooms so that exactly that clip, from start to end, fills it, and the neighbouring clips on either side are not shown. Made for a second-screen editor in track mode. | - |
 
 ## Install
 
