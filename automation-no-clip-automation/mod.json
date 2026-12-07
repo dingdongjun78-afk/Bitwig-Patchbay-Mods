@@ -1,0 +1,140 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "automation-no-clip-automation",
+    "name": "Automation: No Automation Clips",
+    "version": "0.1.0",
+    "author": "dingdongjun",
+    "description": "Alt+click or Alt+drag on an arranger automation lane no longer creates an automation clip (clip automation). Track automation, curve editing and everything else stay as they are."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "windows",
+    "architecture": "x64"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.example.noclipauto.NoClipAutomationHooks"
+  },
+  "targets": {
+    "com.bitwig.flt.widget.core.timeline.ZIt.beI": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/timeline/ZIt",
+      "name": "beI",
+      "descriptor": "(ZZ)V"
+    },
+    "FPa.beI": {
+      "kind": "method",
+      "owner": "FPa",
+      "name": "beI",
+      "descriptor": "(DDZ)V"
+    },
+    "qxa.beI": {
+      "kind": "method",
+      "owner": "qxa",
+      "name": "beI",
+      "descriptor": "(DDZLrBG;)V"
+    },
+    "com.bitwig.flt.widget.core.timeline.ZIt.beI-2": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/timeline/ZIt",
+      "name": "beI",
+      "descriptor": "(Z)V"
+    },
+    "bjs.qaW": {
+      "kind": "method",
+      "owner": "bjs",
+      "name": "qaW",
+      "descriptor": "()V"
+    },
+    "mIM.beI": {
+      "kind": "method",
+      "owner": "mIM",
+      "name": "beI",
+      "descriptor": "(DDLrBG;)V"
+    },
+    "qxa.beI-2": {
+      "kind": "method",
+      "owner": "qxa",
+      "name": "beI",
+      "descriptor": "(DDLrBG;)V"
+    }
+  },
+  "hooks": [
+    {
+      "id": "no-preview-lane",
+      "target": "com.bitwig.flt.widget.core.timeline.ZIt.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEINTERFACE",
+        "target": "FPa.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "noPreviewLane",
+        "descriptor": "(LFPa;DDZ)V",
+        "args": []
+      }
+    },
+    {
+      "id": "no-preview-all-lanes",
+      "target": "com.bitwig.flt.widget.core.timeline.ZIt.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEINTERFACE",
+        "target": "qxa.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "noPreviewAllLanes",
+        "descriptor": "(Lqxa;DDZLrBG;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "keep-selection",
+      "target": "com.bitwig.flt.widget.core.timeline.ZIt.beI-2",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "bjs.qaW",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "keepSelection",
+        "descriptor": "(Lbjs;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "no-clip-lane",
+      "target": "com.bitwig.flt.widget.core.timeline.ZIt.beI-2",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEINTERFACE",
+        "target": "mIM.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "noClipLane",
+        "descriptor": "(LmIM;DDLrBG;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "no-clip-all-lanes",
+      "target": "com.bitwig.flt.widget.core.timeline.ZIt.beI-2",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEINTERFACE",
+        "target": "qxa.beI-2",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "noClipAllLanes",
+        "descriptor": "(Lqxa;DDLrBG;)V",
+        "args": []
+      }
+    }
+  ]
+}

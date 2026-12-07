@@ -1,0 +1,75 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "automation-snap-time-selection",
+    "name": "Automation: Snap Time Selection",
+    "version": "0.2.0",
+    "author": "dingdongjun",
+    "description": "A time selection made by dragging over an automation lane with the pointer tool snaps outwards to the grid: every grid cell the drag touches is included. Hold Shift while dragging to keep the exact range."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "windows",
+    "architecture": "x64"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.example.gridselect.GridSelectHooks"
+  },
+  "targets": {
+    "com.bitwig.flt.widget.core.timeline.interaction.ZJp.beI": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/timeline/interaction/ZJp",
+      "name": "beI",
+      "descriptor": "(LdLg;)V"
+    },
+    "BQn.beI": {
+      "kind": "method",
+      "owner": "BQn",
+      "name": "beI",
+      "descriptor": "(DD)V"
+    }
+  },
+  "hooks": [
+    {
+      "id": "rectangle-released",
+      "target": "com.bitwig.flt.widget.core.timeline.interaction.ZJp.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "rectangleReleased",
+        "descriptor": "(Lcom/bitwig/flt/widget/core/timeline/interaction/ZJp;LdLg;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "rectangle-released-end",
+      "target": "com.bitwig.flt.widget.core.timeline.interaction.ZJp.beI",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "rectangleReleasedEnd",
+        "descriptor": "(Lcom/bitwig/flt/widget/core/timeline/interaction/ZJp;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "rectangle-time-selection",
+      "target": "com.bitwig.flt.widget.core.timeline.interaction.ZJp.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEINTERFACE",
+        "target": "BQn.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "rectangleTimeSelection",
+        "descriptor": "(LBQn;DD)V",
+        "args": []
+      }
+    }
+  ]
+}

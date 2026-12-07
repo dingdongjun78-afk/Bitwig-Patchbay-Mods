@@ -1,0 +1,41 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "automation-auto-flatten",
+    "name": "Automation: Auto Flatten Clip Automation",
+    "version": "0.1.0",
+    "author": "dingdongjun",
+    "description": "Clicking an automation clip on the arranger turns it into track automation right away (Bitwig's own Flatten as Track Automation, Ctrl+Shift+G). Undo brings it back."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "windows",
+    "architecture": "x64"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.example.autoflatten.AutoFlattenHooks"
+  },
+  "targets": {
+    "bjt.IvP": {
+      "kind": "method",
+      "owner": "bjt",
+      "name": "IvP",
+      "descriptor": "()Z"
+    }
+  },
+  "hooks": [
+    {
+      "id": "can-flatten",
+      "target": "bjt.IvP",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "canFlatten",
+        "descriptor": "(Lbjt;)V",
+        "args": [
+          "this"
+        ]
+      }
+    }
+  ]
+}

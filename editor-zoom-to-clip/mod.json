@@ -1,0 +1,169 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "editor-zoom-to-clip",
+    "name": "Editor: Zoom to Clip",
+    "version": "0.5.7",
+    "author": "dingdongjun",
+    "description": "When the note or audio editor shows another clip (click an arranger clip, on its header or anywhere in its body), the editor zooms so that exactly that clip, start to end, fills it. Made for a second-screen editor in track mode."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "windows",
+    "architecture": "x64"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.example.zoomtoclip.ZoomHooks"
+  },
+  "targets": {
+    "com.bitwig.flt.widget.core.timeline.lP.beI": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/timeline/lP",
+      "name": "beI",
+      "descriptor": "(Lcom/bitwig/graphics/ijY;DDLcom/bitwig/base/geom/Yk;)V"
+    },
+    "aLH.iB_": {
+      "kind": "method",
+      "owner": "aLH",
+      "name": "iB_",
+      "descriptor": "()V"
+    },
+    "bju.unz": {
+      "kind": "method",
+      "owner": "bju",
+      "name": "unz",
+      "descriptor": "(Ljava/lang/Object;)Z"
+    },
+    "bju.unz-2": {
+      "kind": "method",
+      "owner": "bju",
+      "name": "unz",
+      "descriptor": "()LGRp;"
+    },
+    "bju.lV_": {
+      "kind": "method",
+      "owner": "bju",
+      "name": "lV_",
+      "descriptor": "()Lbjw;"
+    },
+    "dqz.beI": {
+      "kind": "method",
+      "owner": "dqz",
+      "name": "beI",
+      "descriptor": "(LdwF;DDLeqy;Ldtt;)LdwF;"
+    },
+    "dwF.beI": {
+      "kind": "method",
+      "owner": "dwF",
+      "name": "beI",
+      "descriptor": "(DDLeqw;ILeqv;Z)LdwF;"
+    },
+    "dqz": {
+      "kind": "class",
+      "class": "dqz"
+    },
+    "aLH.sCA": {
+      "kind": "field",
+      "owner": "aLH",
+      "name": "sCA",
+      "descriptor": "LbjW;"
+    },
+    "bjW.wGt": {
+      "kind": "field",
+      "owner": "bjW",
+      "name": "wGt",
+      "descriptor": "Lbke;"
+    },
+    "com.bitwig.flt.widget.core.timeline.lP.Anf": {
+      "kind": "field",
+      "owner": "com/bitwig/flt/widget/core/timeline/lP",
+      "name": "Anf",
+      "descriptor": "LbjW;"
+    }
+  },
+  "hooks": [
+    {
+      "id": "note-lane-paints",
+      "target": "com.bitwig.flt.widget.core.timeline.lP.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "noteLanePaints",
+        "descriptor": "(Lcom/bitwig/flt/widget/core/timeline/lP;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "audio-editor-ready",
+      "target": "aLH.iB_",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "audioEditorReady",
+        "descriptor": "(LaLH;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "clip-selection-asked",
+      "target": "bju.unz",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "clipSelectionAsked",
+        "descriptor": "(Lbju;Ljava/lang/Object;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "selection-seen",
+      "target": "bju.unz-2",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "selectionSeen",
+        "descriptor": "(Lbju;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "selection-seen-2",
+      "target": "bju.lV_",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "selectionSeen2",
+        "descriptor": "(Lbju;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "arranger-press",
+      "target": "dqz.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dwF.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "arrangerPress",
+        "descriptor": "(LdwF;DDLeqw;ILeqv;Z)LdwF;",
+        "args": []
+      }
+    }
+  ],
+  "opens": [
+    "aLH.sCA",
+    "bjW.wGt",
+    "com.bitwig.flt.widget.core.timeline.lP.Anf",
+    "dqz"
+  ]
+}
