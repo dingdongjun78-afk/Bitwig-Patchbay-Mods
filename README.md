@@ -4,6 +4,15 @@ Workflow improvements for Bitwig Studio, as mods for [Patchbay](https://github.c
 
 Author: dingdongjun. Built and tested on **Windows 11, Bitwig Studio 6.1.7 (Windows x64), Patchbay BML 0.36.0-dev.17**.
 
+## Why I made these mods
+They focus on improving the workflow rather than adding new features.
+
+I made them to bring the parts of Ableton Live's behavior that I liked into Bitwig.
+Along the way, I also fixed things I didn't like in both DAWs.
+
+They reflect a lot of my personal taste and opinions, so they may not suit everyone.
+
+
 ## Mods
 
 | Mod | What it does | Needs |
