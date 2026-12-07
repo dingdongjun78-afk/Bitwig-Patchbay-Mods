@@ -16,6 +16,7 @@ Author: dingdongjun. Built and tested on **Windows 11, Bitwig Studio 6.1.7 (Wind
 | **Editor: Wheel & Alt Velocity** (`editor-wheel`) | Same as in Ableton Live: Shift + mouse wheel scrolls sideways, Alt + mouse wheel zooms vertically, and holding Alt while dragging a note changes its velocity. | - |
 | **Editor: Zoom to Clip (`editor-zoom-to-clip`)** | Click an arranger clip (MIDI or audio), on its header or anywhere in its body: the editor zooms so that exactly that clip, from start to end, fills it, and the neighbouring clips on either side are not shown. Made for a second-screen editor in track mode. | - |
 | **Automation: Snap Time Selection (`automation-snap-time-selection`)** | Drag over an empty spot of an automation lane with the pointer tool: the time selection snaps outwards to the grid, so every grid cell the drag touches is included (Bitwig's own snapping only pulls the edges to the nearest line, which can shrink the selection). Follows the current grid, triplets included. Hold Shift while dragging to keep the exact range. | - |
+| **Automation: No Automation Clips (`automation-no-clip-automation`)** | Alt+click / Alt+drag on an arranger automation lane no longer creates an automation clip (the highlight preview is gone too), so automation always stays track automation. Alt+drag curve editing and all other automation tools work as before. Existing clip automation is left untouched. | - |
 
 ## Install
 
