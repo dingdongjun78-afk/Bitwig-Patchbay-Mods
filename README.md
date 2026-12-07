@@ -8,7 +8,7 @@ Author: dingdongjun. Built and tested on **Windows 11, Bitwig Studio 6.1.7 (Wind
 
 They focus on improving the workflow rather than adding new features.
 
-I made them to bring the parts of Ableton Live's behavior that I liked into Bitwig.
+I worked on bringing the Ableton Live behaviors I like into Bitwig, and on making Bitwig's vague behaviors clear and easy to tell apart.
 Along the way, I also fixed things I didn't like in both DAWs.
 
 They reflect a lot of my personal taste and opinions, so they may not suit everyone.
