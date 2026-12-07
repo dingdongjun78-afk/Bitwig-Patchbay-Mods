@@ -1,4 +1,4 @@
-# Automation: Remote Control Names (0.2.0)
+# Automation: Remote Control Names (0.2.3)
 
 Author: dingdongjun. Built against Bitwig Studio 6.1.7, Windows x64, BML (Patchbay) 0.36.0-dev.17. No other mod is needed.
 
@@ -15,8 +15,15 @@ and the lanes show the original names again.
 
 ## Notes
 
-- A lane that was already on screen when a knob was mapped for the first time may keep the old name until the lane is
-  shown again (fold and unfold the track's automation, or reopen the project).
+- A lane follows every knob mapped to its parameter, named or not: renaming a knob later (for example a plug-in's
+  factory macro whose lane is already in the arranger) shows at once. A lane that was on screen before its knob was
+  mapped at all may keep the old name until it is shown again (fold and unfold the track's automation).
+- 0.2.1: the editor's lane menu (the automation/expression lane picker) no longer freezes. Bitwig asks for over
+  10,000 parameter names at once there; knobs are now looked up through an index instead of one by one.
+- 0.2.2: renamed knobs on plug-in parameters (Kontakt's CC11, for one) show again after a project is reopened.
+  A plug-in can take a while to load; its lanes and the knobs are now matched by device and parameter id
+  before it has loaded.
+- 0.2.3: lanes made before a knob was renamed (Pianoteq's factory macros, for one) now follow a later rename.
 - Bitwig Studio 6.1.7 (Windows x64) only. After a Bitwig update the mod has to be rebuilt against the new version.
 
 ## 한국어 요약
@@ -25,5 +32,8 @@ and the lanes show the original names again.
 - 놉 이름을 바꾸면 레인 이름도 바로 바뀌고, 놉 이름을 지우면 원래 이름으로 돌아갑니다. 영어·한글 모두 됩니다.
 - 여러 겹으로 연결된 경우(프리셋 매크로 → 안쪽 장치 놉) 가장 바깥쪽 이름을 씁니다.
 - 화면 표시만 바뀝니다. 오토메이션 데이터와 프로젝트 파일은 건드리지 않으며, mod를 끄면 원래대로 보입니다.
-- 놉을 처음 연결할 때 이미 화면에 떠 있던 레인은, 오토메이션을 접었다 펴거나 프로젝트를 다시 열면 새 이름이 보입니다.
+- 레인은 그 파라미터에 연결된 놉을 이름이 있든 없든 따라갑니다. 공장 상태 매크로 놉의 레인을 먼저 올려 두고 나중에 놉 이름을 바꿔도 바로 반영됩니다. 다만 놉이 아예 연결되기 전부터 떠 있던 레인은, 오토메이션을 접었다 펴면 새 이름이 보입니다.
+- 0.2.1: 미디 에디터의 레인 선택 메뉴가 멈추던 문제를 고쳤습니다(메뉴를 열 때 이름을 1만 개 넘게 한꺼번에 물어보는데, 이제 놉을 하나씩 뒤지지 않고 바로 찾습니다).
+- 0.2.2: 프로젝트를 저장하고 다시 열면 플러그인 파라미터(Kontakt CC11 등) 레인의 놉 이름이 사라지던 문제를 고쳤습니다. 플러그인이 다 로드되기 전에도 장치와 파라미터 ID로 놉을 찾습니다.
+- 0.2.3: 놉 이름을 바꾸기 전에 올려 둔 레인(피아노텍 공장 매크로 등)도 나중에 바꾼 이름을 따라갑니다.
 - Bitwig Studio 6.1.7(Windows x64) 전용입니다.

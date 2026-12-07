@@ -3,7 +3,7 @@
   "mod": {
     "id": "automation-lane-names",
     "name": "Automation: Remote Control Names",
-    "version": "0.2.0",
+    "version": "0.2.3",
     "author": "dingdongjun",
     "description": "Automation lanes show the name you gave a remote control (macro knob) mapped to their parameter, for example \"Dynamic (CC11)\" instead of \"CC11\". Display only; the project is not changed."
   },
