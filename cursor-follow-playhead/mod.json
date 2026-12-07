@@ -3,7 +3,7 @@
   "mod": {
     "id": "cursor-follow-playhead",
     "name": "Editor: Cursor Follows Playhead",
-    "version": "0.3.8",
+    "version": "0.3.9",
     "author": "dingdongjun",
     "description": "Keeps the note editor's laser at the play start position (the blue arrow): when the arrow moves, the laser moves there too. Requires Note Editor: Laser Beam & Note. Note editor in track mode only. The editor cursor and focus are left alone."
   },
@@ -21,6 +21,12 @@
       "kind": "method",
       "owner": "com/bitwig/flt/widget/core/timeline/lP",
       "name": "iB_",
+      "descriptor": "()V"
+    },
+    "bjW.PJ3": {
+      "kind": "method",
+      "owner": "bjW",
+      "name": "PJ3",
       "descriptor": "()V"
     },
     "bjW.Gef": {
@@ -65,7 +71,7 @@
       "name": "Anf",
       "descriptor": "Ljava/util/Map;"
     },
-    "bjW.PJ3": {
+    "bjW.PJ3-2": {
       "kind": "field",
       "owner": "bjW",
       "name": "PJ3",
@@ -98,6 +104,18 @@
       "bridge": {
         "method": "noteEditorOpened",
         "descriptor": "(Lcom/bitwig/flt/widget/core/timeline/lP;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "laser-advances",
+      "target": "bjW.PJ3",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "laserAdvances",
+        "descriptor": "(LbjW;)V",
         "args": [
           "this"
         ]
@@ -172,7 +190,7 @@
   ],
   "opens": [
     "bjW.Anf",
-    "bjW.PJ3",
+    "bjW.PJ3-2",
     "bjW.wGt",
     "bjW.ymo",
     "com.bitwig.flt.widget.core.timeline.lP.Anf"

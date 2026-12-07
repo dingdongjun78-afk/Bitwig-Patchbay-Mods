@@ -1,4 +1,4 @@
-# Note Editor: Laser Beam & Note (0.1.2)
+# Note Editor: Laser Beam & Note (0.1.3)
 
 Author: dingdongjun. Built against Bitwig Studio 6.1.7, Windows x64. Needs the Actions and Menus framework
 (Patchbay ticks it for you).
@@ -17,14 +17,21 @@ Author: dingdongjun. Built against Bitwig Studio 6.1.7, Windows x64. Needs the A
 
 ## Install
 
-Patchbay > **Add Mod...** > choose `cursor-note-laser-0.1.2.zip`. Tick **Note Editor: Laser Beam & Note** (this also ticks
+Patchbay > **Add Mod...** > choose `cursor-note-laser-0.1.3.zip`. Tick **Note Editor: Laser Beam & Note** (this also ticks
 the Actions and Menus framework), close Bitwig, then press **Load**. It only works on Bitwig Studio 6.1.7 (Windows x64).
 
 ## 한국어 요약
 
 - 일반 커서 도구에서도 MIDI 건반을 누르는 동안 커서 옆에 노트 그래픽이 나옵니다. 건반을 떼면 사라지고, 노트 입력이나 커서 이동은 없습니다.
 - "Insert Held Notes and Advance" 액션: 건반을 누른 채 실행하면 눌린 노트가 커서 위치에 입력되고 커서가 그리드 한 칸 이동합니다. 건반을 계속 누른 채 반복하면 한 칸씩 이어진 하나의 노트가 됩니다. 단축키는 Settings > Shortcuts에서 원하는 키로 지정합니다.
-- 설치: Patchbay에서 **Add Mod...** 로 `cursor-note-laser-0.1.2.zip`을 추가하고 `Note Editor: Laser Beam & Note`를 체크합니다(Actions and Menus 프레임워크도 같이 체크됩니다). Bitwig를 닫은 상태에서 **Load**를 누릅니다. Bitwig Studio 6.1.7(Windows x64)에서만 동작합니다.
+- 설치: Patchbay에서 **Add Mod...** 로 `cursor-note-laser-0.1.3.zip`을 추가하고 `Note Editor: Laser Beam & Note`를 체크합니다(Actions and Menus 프레임워크도 같이 체크됩니다). Bitwig를 닫은 상태에서 **Load**를 누릅니다. Bitwig Studio 6.1.7(Windows x64)에서만 동작합니다.
+
+## 0.1.3
+
+Fixes the held-note graphic shrinking to a quarter of its width. After notes were extended with Insert Held Notes and
+Advance and then taken back with the left arrow key while the keys were still held, every later key press in that clip
+showed a narrow graphic until another clip was opened. Releasing the last key (and running the action) now puts the
+graphic back to its normal width, as Bitwig's own step input does.
 
 ## 0.1.2
 

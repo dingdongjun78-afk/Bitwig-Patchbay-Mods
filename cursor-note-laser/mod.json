@@ -3,7 +3,7 @@
   "mod": {
     "id": "cursor-note-laser",
     "name": "Note Editor: Laser Beam & Note",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "author": "dingdongjun",
     "description": "Shows step input's laser graphic at the cursor while you play a MIDI keyboard in the normal cursor tool, and adds the action \"Insert Held Notes and Advance\" (Ableton-style step input on any key you choose in Settings > Shortcuts)."
   },

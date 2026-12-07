@@ -1,4 +1,4 @@
-# Editor: Cursor Follows Playhead (0.3.8)
+# Editor: Cursor Follows Playhead (0.3.9)
 
 Author: dingdongjun. Built against Bitwig Studio 6.1.7, Windows x64, BML (Patchbay) 0.36.0-dev.17.
 
@@ -22,6 +22,7 @@ on an arranger clip still selects it and shows it in the Inspector.
 
 ## Changes
 
+- 0.3.9: right after a clip header click (note editor not active), Insert Held Notes and Advance no longer makes the laser go back and forth on one spot: the laser stays where it advanced and the play start arrow moves there.
 - 0.3.8: pressing a key no longer scrolls the note editor to an old editor cursor position; it shows the laser.
 - 0.3.7: after a click on a clip header (also coming from an audio clip), the laser shows at once; before, a plain
   cursor showed until the note editor was clicked.
@@ -39,6 +40,7 @@ it together with Note Editor: Laser Beam & Note, then Load.
 - Bitwig 편집 커서는 건드리지 않아 클립 원클릭(인스펙터 표시)이 그대로 동작합니다.
 - 범위: 미디 에디터 트랙 모드만. 클립 모드와 오디오 에디터는 지원하지 않습니다.
 - 0.3.7: 클립 헤드를 클릭했을 때(오디오 클립에서 넘어올 때 포함) 에디터를 클릭하기 전까지 레이저 대신 일반 커서가 보이던 문제를 고쳤습니다.
+- 0.3.9: 클립 헤드를 클릭한 직후(에디터가 비활성일 때) Insert Held Notes and Advance로 진행하면 레이저가 한 자리에서 앞뒤로 오가던 문제를 고쳤습니다. 레이저는 진행한 자리에 남고 재생 시작 화살표도 그리로 옵니다.
 - 0.3.8: 건반을 누를 때 에디터 화면이 예전 편집 커서 위치로 이동하던 문제를 고쳤습니다(레이저 위치를 보여 줌).
 - 알려진 문제: 노트를 드래그해 늘이거나 줄이면 레이저가 움직일 수 있음.
 - Bitwig 6.1.7 Windows, Patchbay(BML) 0.36.0-dev.17 기준으로 만들었습니다. 다른 버전에서는 동작하지 않을 수 있습니다.
