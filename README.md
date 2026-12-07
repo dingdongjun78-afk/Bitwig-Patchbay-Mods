@@ -11,6 +11,7 @@ I made them to bring the parts of Ableton Live's behavior that I liked into Bitw
 Along the way, I also fixed things I didn't like in both DAWs.
 
 They reflect a lot of my personal taste and opinions, so they may not suit everyone.
+However, if our tastes align, you'll be satisfied with them.
 
 
 ## Mods
