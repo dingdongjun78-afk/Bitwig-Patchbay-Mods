@@ -1,0 +1,71 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "editor-note-grid-length",
+    "name": "Editor: New Notes Use Grid Length",
+    "version": "0.1.1",
+    "author": "dingdongjun",
+    "description": "A note made by double-click (or a click with the pen) is always one grid step long, as Bitwig's user guide says, instead of the length of the last note you resized. Dragging while you make it still changes its length."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "windows",
+    "architecture": "x64"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.example.notegrid.NoteGridHooks"
+  },
+  "targets": {
+    "com.bitwig.flt.widget.core.timeline.interaction.mYL.beI": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/timeline/interaction/mYL",
+      "name": "beI",
+      "descriptor": "(LdLf;)V"
+    },
+    "fJ.unz": {
+      "kind": "method",
+      "owner": "fJ",
+      "name": "unz",
+      "descriptor": "(DLIAk;)D"
+    },
+    "YCD.vYz": {
+      "kind": "method",
+      "owner": "YCD",
+      "name": "vYz",
+      "descriptor": "()D"
+    }
+  },
+  "hooks": [
+    {
+      "id": "press-grid",
+      "target": "com.bitwig.flt.widget.core.timeline.interaction.mYL.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "fJ.unz",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "pressGrid",
+        "descriptor": "(LfJ;DLIAk;)D",
+        "args": []
+      }
+    },
+    {
+      "id": "press-length",
+      "target": "com.bitwig.flt.widget.core.timeline.interaction.mYL.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEINTERFACE",
+        "target": "YCD.vYz",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "pressLength",
+        "descriptor": "(LYCD;)D",
+        "args": []
+      }
+    }
+  ]
+}
