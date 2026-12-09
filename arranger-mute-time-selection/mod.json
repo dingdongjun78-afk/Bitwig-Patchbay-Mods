@@ -3,9 +3,9 @@
   "mod": {
     "id": "arranger-mute-time-selection",
     "name": "Arranger: Mute Time Selection",
-    "version": "0.2.0",
+    "version": "0.4.3",
     "author": "dingdongjun",
-    "description": "Select a time range over clips in the arranger and press 0 (Toggle Active): the clips are split at the range's edges and only the part inside is deactivated, as in Ableton Live. Uses Bitwig's own Split and Toggle Active."
+    "description": "Select a time range over clips in the arranger and press 0 (Toggle Active): only that part is deactivated, as in Ableton Live; clips are split at the range's edges when needed. If some parts in the range are already off, the whole range goes off; press 0 again on the same range to turn it all back on. Uses Bitwig's own Split and Toggle Active."
   },
   "built_against": {
     "bitwig_version": "6.1.7",
@@ -34,6 +34,48 @@
       "owner": "dog",
       "name": "beI",
       "descriptor": "(Ldom;Ljava/lang/Runnable;LlIU;)Ldog;"
+    },
+    "ZTC.beI": {
+      "kind": "method",
+      "owner": "ZTC",
+      "name": "beI",
+      "descriptor": "(Ljava/util/List;LEoh;)V"
+    },
+    "ZTC.beI-2": {
+      "kind": "method",
+      "owner": "ZTC",
+      "name": "beI",
+      "descriptor": "(Ljava/util/Collection;Z)Ljava/util/Collection;"
+    },
+    "zKX.beI": {
+      "kind": "method",
+      "owner": "zKX",
+      "name": "beI",
+      "descriptor": "(Ljava/util/List;LEoh;)V"
+    },
+    "zKX.mEL": {
+      "kind": "method",
+      "owner": "zKX",
+      "name": "mEL",
+      "descriptor": "(Ljava/util/Collection;)Ljava/util/List;"
+    },
+    "dqz.beI": {
+      "kind": "method",
+      "owner": "dqz",
+      "name": "beI",
+      "descriptor": "(LdwF;DDLeqy;Ldtt;)LdwF;"
+    },
+    "TKq.WYl": {
+      "kind": "method",
+      "owner": "TKq",
+      "name": "WYl",
+      "descriptor": "()Z"
+    },
+    "bjt.IvP": {
+      "kind": "method",
+      "owner": "bjt",
+      "name": "IvP",
+      "descriptor": "()Z"
     },
     "dtC.beI": {
       "kind": "method",
@@ -102,6 +144,112 @@
       }
     },
     {
+      "id": "clips-a",
+      "target": "ZTC.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "ZTC.beI-2",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "clipsA",
+        "descriptor": "(LZTC;Ljava/util/Collection;Z)Ljava/util/Collection;",
+        "args": []
+      }
+    },
+    {
+      "id": "clips-b",
+      "target": "zKX.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "zKX.mEL",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "clipsB",
+        "descriptor": "(LzKX;Ljava/util/Collection;)Ljava/util/List;",
+        "args": []
+      }
+    },
+    {
+      "id": "mouse-press",
+      "target": "dqz.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "mousePress",
+        "descriptor": "()V",
+        "args": []
+      }
+    },
+    {
+      "id": "clip-off-a",
+      "target": "ZTC.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "TKq.WYl",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "clipOffA",
+        "descriptor": "(LTKq;)Z",
+        "args": []
+      }
+    },
+    {
+      "id": "clip-off-b",
+      "target": "zKX.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "TKq.WYl",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "clipOffB",
+        "descriptor": "(LTKq;)Z",
+        "args": []
+      }
+    },
+    {
+      "id": "clips-a-end",
+      "target": "ZTC.beI",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "clipsAEnd",
+        "descriptor": "(LZTC;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "clips-b-end",
+      "target": "zKX.beI",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "clipsBEnd",
+        "descriptor": "(LzKX;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "clip-handler",
+      "target": "bjt.IvP",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "clipHandler",
+        "descriptor": "(Lbjt;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
       "id": "key-press",
       "target": "dtC.beI",
       "transform": "INSERT_AT_ENTRY",
@@ -115,5 +263,8 @@
         ]
       }
     }
+  ],
+  "opens": [
+    "zKX.mEL"
   ]
 }
