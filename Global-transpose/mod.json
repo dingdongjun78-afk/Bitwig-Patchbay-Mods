@@ -1,0 +1,116 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "project-transpose",
+    "name": "Global Transpose",
+    "version": "0.1.9",
+    "author": "dingdongjun",
+    "description": "A Global Transpose button in the top toolbar: transposes every arranger clip of the project (note and audio) by a semitone or an octave in one undo step. Tracks can be excluded in the same menu."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "windows",
+    "architecture": "x64"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.example.projecttranspose.TransposeHooks"
+  },
+  "targets": {
+    "aDi.Gef": {
+      "kind": "method",
+      "owner": "aDi",
+      "name": "Gef",
+      "descriptor": "(LaCZ;LaDs;Z)V"
+    },
+    "aDi.beI": {
+      "kind": "method",
+      "owner": "aDi",
+      "name": "beI",
+      "descriptor": "(LaCG;Lcom/bitwig/ramona/core/Pv;)LdwF;"
+    },
+    "dtl.beI": {
+      "kind": "method",
+      "owner": "dtl",
+      "name": "beI",
+      "descriptor": "(Leqr;)LepX;"
+    },
+    "dou.beI": {
+      "kind": "method",
+      "owner": "dou",
+      "name": "beI",
+      "descriptor": "(Ldtj;Ldtm;Z)V"
+    },
+    "dtm.np2": {
+      "kind": "method",
+      "owner": "dtm",
+      "name": "np2",
+      "descriptor": "()Z"
+    },
+    "dNf.mYH": {
+      "kind": "method",
+      "owner": "dNf",
+      "name": "mYH",
+      "descriptor": "()V"
+    }
+  },
+  "hooks": [
+    {
+      "id": "toolbar-transpose-button",
+      "target": "aDi.Gef",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "aDi.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "transportGroup",
+        "descriptor": "(LaDi;LaCG;Lcom/bitwig/ramona/core/Pv;)LdwF;",
+        "args": []
+      }
+    },
+    {
+      "id": "menu-key",
+      "target": "dtl.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "menuKey",
+        "descriptor": "(Leqr;)V",
+        "args": [
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "menu-row-closes",
+      "target": "dou.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEINTERFACE",
+        "target": "dtm.np2",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "rowCloses",
+        "descriptor": "(Ldtm;)Z",
+        "args": []
+      }
+    },
+    {
+      "id": "exclude-row-ticked",
+      "target": "dNf.mYH",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "rowTicked",
+        "descriptor": "(LdNf;)V",
+        "args": [
+          "this"
+        ]
+      }
+    }
+  ],
+  "opens": [
+    "aDi.beI"
+  ]
+}
