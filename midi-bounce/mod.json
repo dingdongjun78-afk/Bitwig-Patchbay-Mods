@@ -1,0 +1,29 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "midi-bounce",
+    "name": "Arranger: MIDI Bounce",
+    "version": "0.2.2",
+    "author": "dingdongjun",
+    "description": "One shortcut records the note output of a track (after its note FX) into a new instrument track. Select a part (drag a time range on the track, or click its clip(s)) and run MIDI Bounce: a new track is made right below (inside the same group), its input is set to the track, it is armed, the part is recorded and the transport stops at the part's end. The loop (on/off and range) is put back afterwards; punch in/out are left off."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.7",
+    "platform": "windows",
+    "architecture": "x64"
+  },
+  "registrations": [
+    {
+      "id": "actions",
+      "consumer": "action-menu-composition-framework",
+      "descriptor": "actions.properties",
+      "jar": "helper.jar"
+    }
+  ],
+  "requires": [
+    {
+      "id": "action-menu-composition-framework",
+      "min_version": "0.8.0-dev.1"
+    }
+  ]
+}
