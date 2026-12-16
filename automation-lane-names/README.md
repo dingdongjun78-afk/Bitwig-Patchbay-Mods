@@ -1,4 +1,4 @@
-# Automation: Remote Control Names (0.2.3)
+# Automation: Remote Control Names (0.4.0)
 
 Author: dingdongjun. Built against Bitwig Studio 6.1.7, Windows x64, BML (Patchbay) 0.36.0-dev.17. No other mod is needed.
 
@@ -24,6 +24,11 @@ and the lanes show the original names again.
   A plug-in can take a while to load; its lanes and the knobs are now matched by device and parameter id
   before it has loaded.
 - 0.2.3: lanes made before a knob was renamed (Pianoteq's factory macros, for one) now follow a later rename.
+- 0.4.0: lanes with a value box at the right of their header (an index or list parameter, such as a Note FX
+  Selector's or a keyswitch's "Index") no longer make the track header jump wider when a long value or a long knob
+  name shows. On those lanes the first line keeps the parameter's own name (`Index`) and the second line, where Bitwig
+  shows the device path, shows the knob's name (`Keyswitch`) instead; that line makes room for the value box the way
+  the device path does. A lane whose knobs have no name shows no second line.
 - Bitwig Studio 6.1.7 (Windows x64) only. After a Bitwig update the mod has to be rebuilt against the new version.
 
 ## 한국어 요약
@@ -36,4 +41,5 @@ and the lanes show the original names again.
 - 0.2.1: 미디 에디터의 레인 선택 메뉴가 멈추던 문제를 고쳤습니다(메뉴를 열 때 이름을 1만 개 넘게 한꺼번에 물어보는데, 이제 놉을 하나씩 뒤지지 않고 바로 찾습니다).
 - 0.2.2: 프로젝트를 저장하고 다시 열면 플러그인 파라미터(Kontakt CC11 등) 레인의 놉 이름이 사라지던 문제를 고쳤습니다. 플러그인이 다 로드되기 전에도 장치와 파라미터 ID로 놉을 찾습니다.
 - 0.2.3: 놉 이름을 바꾸기 전에 올려 둔 레인(피아노텍 공장 매크로 등)도 나중에 바꾼 이름을 따라갑니다.
+- 0.4.0: 헤더 오른쪽에 값 상자가 있는 레인(Note FX Selector·키스위치의 `Index` 같은 목록 파라미터)에서 값이나 놉 이름이 길어질 때 트랙 헤더가 들쑥날쑥 넓어지던 문제를 고쳤습니다. 이런 레인은 첫 줄에 원래 파라미터 이름(`Index`), 둘째 줄(원래 장치 경로가 나오던 자리)에 놉 이름(`키스위치`)이 나옵니다. 둘째 줄은 경로처럼 값 상자에 자리를 내주며 줄어듭니다. 놉 이름이 없으면 둘째 줄은 비어 있습니다.
 - Bitwig Studio 6.1.7(Windows x64) 전용입니다.
