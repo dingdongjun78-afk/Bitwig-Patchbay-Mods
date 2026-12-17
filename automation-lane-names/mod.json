@@ -3,7 +3,7 @@
   "mod": {
     "id": "automation-lane-names",
     "name": "Automation: Remote Control Names",
-    "version": "0.2.3",
+    "version": "0.5.1",
     "author": "dingdongjun",
     "description": "Automation lanes show the name you gave a remote control (macro knob) mapped to their parameter, for example \"Dynamic (CC11)\" instead of \"CC11\". Display only; the project is not changed."
   },
@@ -35,6 +35,72 @@
       "name": "Gef",
       "descriptor": "(Lcom/bitwig/flt/document/core/master/SZB;I)V"
     },
+    "bBO.BBg": {
+      "kind": "method",
+      "owner": "bBO",
+      "name": "BBg",
+      "descriptor": "(LmIM;)LdwF;"
+    },
+    "eeW.sCA": {
+      "kind": "method",
+      "owner": "eeW",
+      "name": "sCA",
+      "descriptor": "(LJW;)LeeW;"
+    },
+    "aqE.beI": {
+      "kind": "method",
+      "owner": "aqE",
+      "name": "beI",
+      "descriptor": "(LxHY;)V"
+    },
+    "aqE.beI-2": {
+      "kind": "method",
+      "owner": "aqE",
+      "name": "beI",
+      "descriptor": "(Lcom/bitwig/ramona/core/EO;LuB1;)V"
+    },
+    "com.bitwig.flt.widget.core.timeline.interaction.MoveValueEventsDragAction.updateEditEvents": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/timeline/interaction/MoveValueEventsDragAction",
+      "name": "updateEditEvents",
+      "descriptor": "(DDLeqv;)V"
+    },
+    "com.bitwig.flt.widget.core.timeline.interaction.InsertAndMoveValueEventDragAction.updateEditEvents": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/timeline/interaction/InsertAndMoveValueEventDragAction",
+      "name": "updateEditEvents",
+      "descriptor": "(DDLeqv;)V"
+    },
+    "com.bitwig.flt.widget.core.timeline.interaction.PPR.beI": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/timeline/interaction/PPR",
+      "name": "beI",
+      "descriptor": "(LdLk;)V"
+    },
+    "dtt.MgQ": {
+      "kind": "method",
+      "owner": "dtt",
+      "name": "MgQ",
+      "descriptor": "(LdLk;)LJW;"
+    },
+    "com.bitwig.flt.widget.core.timeline.interaction.PPR.beI-2": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/timeline/interaction/PPR",
+      "name": "beI",
+      "descriptor": "(LdLg;)V"
+    },
+    "com.bitwig.flt.widget.core.timeline.interaction.PPR.MgQ": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/timeline/interaction/PPR",
+      "name": "MgQ",
+      "descriptor": "()V"
+    },
+    "RJp.beI": {
+      "kind": "method",
+      "owner": "RJp",
+      "name": "beI",
+      "descriptor": "()Ljava/lang/Integer;"
+    },
     "com.bitwig.flt.document.core.master.PES.beI": {
       "kind": "method",
       "owner": "com/bitwig/flt/document/core/master/PES",
@@ -46,12 +112,6 @@
       "owner": "Ae2",
       "name": "unz",
       "descriptor": "(Z)LJW;"
-    },
-    "bBO.BBg": {
-      "kind": "method",
-      "owner": "bBO",
-      "name": "BBg",
-      "descriptor": "(LmIM;)LdwF;"
     },
     "bwi.beI": {
       "kind": "method",
@@ -101,6 +161,163 @@
         "args": [
           "this"
         ]
+      }
+    },
+    {
+      "id": "header-second-line",
+      "target": "bBO.BBg",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "eeW.sCA",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "headerSecondLine",
+        "descriptor": "(LJW;)LeeW;",
+        "args": []
+      }
+    },
+    {
+      "id": "display-model",
+      "target": "aqE.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "displayModel",
+        "descriptor": "(LxHY;)V",
+        "args": [
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "display-index-bound",
+      "target": "aqE.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "aqE.beI-2",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "displayIndexBound",
+        "descriptor": "(Lcom/bitwig/ramona/core/EO;LuB1;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "value-drag-start",
+      "target": "com.bitwig.flt.widget.core.timeline.interaction.MoveValueEventsDragAction.updateEditEvents",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "valueDragStart",
+        "descriptor": "(Leqv;)V",
+        "args": [
+          "arg5"
+        ]
+      }
+    },
+    {
+      "id": "value-drag-box",
+      "target": "com.bitwig.flt.widget.core.timeline.interaction.MoveValueEventsDragAction.updateEditEvents",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "valueDragBox",
+        "descriptor": "(Lcom/bitwig/flt/widget/core/timeline/interaction/MoveValueEventsDragAction;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "insert-drag-box",
+      "target": "com.bitwig.flt.widget.core.timeline.interaction.InsertAndMoveValueEventDragAction.updateEditEvents",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "insertDragBox",
+        "descriptor": "(Lcom/bitwig/flt/widget/core/timeline/interaction/InsertAndMoveValueEventDragAction;Leqv;)V",
+        "args": [
+          "this",
+          "arg5"
+        ]
+      }
+    },
+    {
+      "id": "range-value-drag",
+      "target": "com.bitwig.flt.widget.core.timeline.interaction.PPR.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "rangeValueDrag",
+        "descriptor": "(Lcom/bitwig/flt/widget/core/timeline/interaction/PPR;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "drag-tip-start",
+      "target": "dtt.MgQ",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "dragTipStart",
+        "descriptor": "(Ldtt;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "drag-tip",
+      "target": "dtt.MgQ",
+      "transform": "WRAP_OBJECT_RETURN",
+      "returns": "all",
+      "bridge": {
+        "method": "dragTip",
+        "descriptor": "(LJW;)LJW;",
+        "args": []
+      }
+    },
+    {
+      "id": "range-drag-released",
+      "target": "com.bitwig.flt.widget.core.timeline.interaction.PPR.beI-2",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "rangeDragReleased",
+        "descriptor": "()V",
+        "args": []
+      }
+    },
+    {
+      "id": "range-drag-ends",
+      "target": "com.bitwig.flt.widget.core.timeline.interaction.PPR.MgQ",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "rangeDragEnds",
+        "descriptor": "()V",
+        "args": []
+      }
+    },
+    {
+      "id": "index-read-start",
+      "target": "RJp.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "indexReadStart",
+        "descriptor": "(LRJp;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "index-read",
+      "target": "RJp.beI",
+      "transform": "WRAP_OBJECT_RETURN",
+      "returns": "all",
+      "bridge": {
+        "method": "indexRead",
+        "descriptor": "(Ljava/lang/Integer;)Ljava/lang/Integer;",
+        "args": []
       }
     },
     {
