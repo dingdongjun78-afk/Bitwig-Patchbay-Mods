@@ -1,4 +1,4 @@
-# Editor: Zoom to Clip (0.5.7)
+# Editor: Zoom to Clip (0.5.11)
 
 Author: dingdongjun. Built against Bitwig Studio 6.1.7 (Windows x64), Patchbay BML 0.36.0-dev.17. No other mod is needed.
 
@@ -19,6 +19,9 @@ Known limits:
 - Only clicks in the arranger zoom the editor. Clicks and drags inside the editor (notes, or the clip bar along the
   editor's top, for example dragging a clip's end to make it longer) never do. (0.5.7: before, dragging the clip's
   end in the editor's clip bar zoomed the editor during the drag and the clip collapsed.)
+- 0.5.11: the editor's automation view ("Show automation editor") follows the zoom too. Editor areas Bitwig makes
+  again a moment after the click (opening the automation area, a new audio editor) also get the clicked clip's zoom,
+  unless you have clicked inside the editor since.
 - Tested on Windows with Bitwig Studio 6.1.7 only.
 
 ## 한국어 요약
@@ -34,3 +37,4 @@ Known limits:
 클릭한 클립이 보이지 않습니다. 따라가기를 끄거나 재생을 멈추면 보입니다.
 줌은 어레인저에서 클릭할 때만 합니다. 에디터 안에서 노트나 위쪽 클립 줄을 누르고 끄는 동작(예: 클립 끝을 끌어 늘리기)에는
 줌하지 않습니다. (0.5.7: 전에는 에디터 위쪽 클립 줄에서 클립 끝을 끌면 끄는 도중 줌이 바뀌어 클립이 쪼그라들었습니다.)
+0.5.11: 에디터의 오토메이션 화면("오토메이션 편집기 표시")도 같이 확대됩니다. 클릭하고 조금 뒤에
