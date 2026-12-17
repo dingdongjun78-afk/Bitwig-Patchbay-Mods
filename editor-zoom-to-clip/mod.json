@@ -3,9 +3,9 @@
   "mod": {
     "id": "editor-zoom-to-clip",
     "name": "Editor: Zoom to Clip",
-    "version": "0.5.7",
+    "version": "0.5.11",
     "author": "dingdongjun",
-    "description": "When the note or audio editor shows another clip (click an arranger clip, on its header or anywhere in its body), the editor zooms so that exactly that clip, start to end, fills it. Made for a second-screen editor in track mode."
+    "description": "When the note or audio editor shows another clip (click an arranger clip, on its header or anywhere in its body), the editor zooms so that exactly that clip, start to end, fills it. The editor's automation view follows too. Made for a second-screen editor in track mode."
   },
   "built_against": {
     "bitwig_version": "6.1.7",
@@ -21,6 +21,24 @@
       "kind": "method",
       "owner": "com/bitwig/flt/widget/core/timeline/lP",
       "name": "beI",
+      "descriptor": "(Lcom/bitwig/graphics/ijY;DDLcom/bitwig/base/geom/Yk;)V"
+    },
+    "com.bitwig.flt.widget.core.timeline.kIs.Gef": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/timeline/kIs",
+      "name": "Gef",
+      "descriptor": "(Lcom/bitwig/graphics/ijY;DDLcom/bitwig/base/geom/Yk;)V"
+    },
+    "com.bitwig.flt.widget.core.timeline.kIs.BBg": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/timeline/kIs",
+      "name": "BBg",
+      "descriptor": "(Lcom/bitwig/graphics/ijY;DDLcom/bitwig/base/geom/Yk;)V"
+    },
+    "com.bitwig.flt.widget.core.timeline.kIs.sCA": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/timeline/kIs",
+      "name": "sCA",
       "descriptor": "(Lcom/bitwig/graphics/ijY;DDLcom/bitwig/base/geom/Yk;)V"
     },
     "aLH.iB_": {
@@ -90,6 +108,42 @@
       "bridge": {
         "method": "noteLanePaints",
         "descriptor": "(Lcom/bitwig/flt/widget/core/timeline/lP;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "automation-lane-paints-gef",
+      "target": "com.bitwig.flt.widget.core.timeline.kIs.Gef",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "autoPaintsGef",
+        "descriptor": "(Lcom/bitwig/flt/widget/core/timeline/kIs;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "automation-lane-paints-bbg",
+      "target": "com.bitwig.flt.widget.core.timeline.kIs.BBg",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "autoPaintsBBg",
+        "descriptor": "(Lcom/bitwig/flt/widget/core/timeline/kIs;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "automation-lane-paints-sca",
+      "target": "com.bitwig.flt.widget.core.timeline.kIs.sCA",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "autoPaintsSCA",
+        "descriptor": "(Lcom/bitwig/flt/widget/core/timeline/kIs;)V",
         "args": [
           "this"
         ]
