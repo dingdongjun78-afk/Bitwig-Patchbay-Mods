@@ -1,9 +1,9 @@
 {
   "manifest_version": 2,
   "mod": {
-    "id": "project-transpose",
+    "id": "global-transpose",
     "name": "Global Transpose",
-    "version": "0.1.9",
+    "version": "0.2.0",
     "author": "dingdongjun",
     "description": "A Global Transpose button in the top toolbar: transposes every arranger clip of the project (note and audio) by a semitone or an octave in one undo step. Tracks can be excluded in the same menu."
   },
@@ -14,7 +14,7 @@
   },
   "helper": {
     "jar": "helper.jar",
-    "class": "com.example.projecttranspose.TransposeHooks"
+    "class": "com.example.globaltranspose.TransposeHooks"
   },
   "targets": {
     "aDi.Gef": {
